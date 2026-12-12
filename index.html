@@ -3,591 +3,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumière Tower Hotel</title>
+    <title>Li’s Brew &amp; Table | Café Hour</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
-
-    <style>
-        .hero {
-            background-image:
-                linear-gradient(rgba(0, 0, 0, .42), rgba(0, 0, 0, .42)),
-                url("https://hospitalitynews.ph/wp-content/uploads/2025/11/1.-The-Forbes-5-star-integrated-resort-Okada-Manila-unveils-TIMELESS-.jpg");
-            background-size: cover;
-            background-position: center;
-        }
-
-        .booking-layout {
-            display: block;
-        }
-
-        .back-to-top {
-            display: block;
-            width: max-content;
-            margin-left: auto;
-            color: inherit;
-            text-align: right;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .back-to-top:hover,
-        .back-to-top:focus-visible {
-            text-decoration: underline;
-        }
-
-        .contact-section {
-            max-width: 1100px;
-            margin: 48px auto;
-            padding: 0 24px;
-        }
-
-        .contact-card {
-            padding: 32px;
-            background: #fff;
-            border: 1px solid #d2d0c6;
-            border-radius: 4px;
-            color: #333;
-        }
-
-        .contact-card h3 {
-            margin: 0 0 24px;
-            font-size: 1.6rem;
-            font-weight: 500;
-        }
-
-        .contact-list {
-            margin: 0;
-        }
-
-        .contact-list > div {
-            display: grid;
-            grid-template-columns: 145px minmax(0, 1fr);
-            gap: 12px;
-            margin-bottom: 23px;
-        }
-
-        .contact-list > div:last-child {
-            margin-bottom: 0;
-        }
-
-        .contact-list dt {
-            font-weight: 700;
-        }
-
-        .contact-list dt span {
-            margin-right: 14px;
-            color: #a88d4c;
-        }
-
-        .contact-list dd {
-            margin: 0;
-            line-height: 1.6;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-list a {
-            color: inherit;
-            text-underline-offset: 3px;
-        }
-
-        .confirmation-overlay[hidden] {
-            display: none;
-        }
-
-        .confirmation-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            display: grid;
-            place-items: center;
-            padding: 20px;
-            background: rgba(26, 38, 31, .58);
-        }
-
-        .confirmation-modal {
-            box-sizing: border-box;
-            width: min(100%, 640px);
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 28px;
-            background: #fbfaf6;
-            color: #263b31;
-            border: 1px solid #d9d2bd;
-            border-radius: 10px;
-            box-shadow: 0 20px 60px rgba(16, 32, 22, .28);
-        }
-
-        .confirmation-check {
-            display: grid;
-            place-items: center;
-            width: 40px;
-            height: 40px;
-            margin: 0 auto 14px;
-            border-radius: 50%;
-            background: #849782;
-            color: #fff;
-            font-size: 21px;
-        }
-
-        .confirmation-modal h2 {
-            margin: 0 0 12px;
-            color: #263b31;
-            text-align: center;
-            font-size: clamp(1.5rem, 4vw, 2rem);
-            font-weight: 500;
-        }
-
-        .confirmation-notice {
-            padding: 12px 16px;
-            background: #f1eee4;
-            border-left: 3px solid #ae9359;
-            color: #39463e;
-            text-align: left;
-            font-size: .9rem;
-            line-height: 1.5;
-        }
-
-        .confirmation-details {
-            margin: 24px 0 12px;
-            padding-top: 18px;
-            border-top: 1px solid #dfddcf;
-        }
-
-        .confirmation-details h3 {
-            margin: 0 0 12px;
-            color: #263b31;
-            font-size: 1rem;
-        }
-
-        .confirmation-details table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: .9rem;
-        }
-
-        .confirmation-details th,
-        .confirmation-details td {
-            padding: 9px 4px;
-            border-bottom: 1px solid #e5e2d8;
-            color: #344239;
-        }
-
-        .confirmation-details tbody th {
-            width: 40%;
-            font-weight: 400;
-        }
-
-        .confirmation-status {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 5px 9px;
-            border-radius: 16px;
-            background: #eee9d9;
-            color: #795c24;
-            font-size: .75rem;
-        }
-
-        .confirmation-note {
-            margin: 12px 0;
-            color: #556057;
-            font-size: .8rem;
-            line-height: 1.5;
-        }
-
-        .confirmation-home {
-            width: 100%;
-            padding: 10px 18px;
-            border: 0;
-            border-radius: 4px;
-            background: #34523e;
-            color: #fff;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .confirmation-home:hover,
-        .confirmation-home:focus-visible {
-            background: #263e30;
-        }
-
-        body.modal-open {
-            overflow: hidden;
-        }
-
-        @media (max-width: 580px) {
-            .contact-card {
-                padding: 20px;
-            }
-
-            .contact-list > div {
-                grid-template-columns: 1fr;
-                gap: 2px;
-            }
-
-            .confirmation-modal {
-                padding: 20px;
-            }
-        }
-    </style>
 </head>
 <body>
 
 <header>
-    <a href="#home" class="logo">
-        <strong>LUMIÈRE</strong>
-        <small>TOWER HOTEL</small>
+    <a class="logo" href="#home">
+        Li’s <span>Brew &amp; Table</span>
     </a>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#rooms">Room Showcase</a>
-        <a href="#contact">Contact Us</a>
-        <a href="#booking" class="nav-button">Plan Your Stay</a>
+    <nav aria-label="Main navigation">
+        <a href="#experience">The experience</a>
+        <a href="#spaces">Our spaces</a>
+        <a class="nav-button" href="#reservation">Reserve Café Hour</a>
     </nav>
 </header>
 
-<section class="hero" id="home">
-    <div class="hero-content">
-        <h1>A better stay<br>starts <em>here.</em></h1>
-        <p>Comfortable rooms and thoughtful details for your next stay.</p>
-        <a href="#rooms" class="gold-button">Explore Our Rooms →</a>
-    </div>
-</section>
+<main>
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <p class="eyebrow">COFFEE · CONVERSATION · A LITTLE TIME</p>
+            <h1>Make room<br>for Café Hour.</h1>
 
-<div class="quick-booking">
-    <div>
-        <p class="eyebrow">YOUR NEXT CHAPTER</p>
-        <h3>Make room for a getaway.</h3>
-    </div>
-
-    <div>
-        <label for="quickCheckin">CHECK-IN</label>
-        <input type="date" id="quickCheckin">
-    </div>
-
-    <div>
-        <label for="quickCheckout">CHECK-OUT</label>
-        <input type="date" id="quickCheckout">
-    </div>
-
-    <div>
-        <label for="quickGuests">GUESTS</label>
-        <select id="quickGuests">
-            <option value="1">1 guest</option>
-            <option value="2" selected>2 guests</option>
-            <option value="3">3 guests</option>
-            <option value="4">4 guests</option>
-        </select>
-    </div>
-
-    <button type="button" class="green-button" id="quickBookingButton">
-        Explore Rooms →
-    </button>
-</div>
-
-<section class="about-section" id="about">
-    <p class="eyebrow">ABOUT LUMIÈRE</p>
-    <h2>A stay, beautifully considered.</h2>
-    <p>
-        Discover a comfortable and welcoming space designed to make
-        every visit relaxing and memorable.
-    </p>
-</section>
-
-<section class="rooms-section" id="rooms">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">ROOM SHOWCASE</p>
-            <h2>Find your kind of stay.</h2>
-            <p>Comfortable rooms for every kind of traveler.</p>
-        </div>
-
-        <a href="#booking" class="text-link">Plan Your Stay →</a>
-    </div>
-
-    <div class="room-grid">
-        <div class="room-card" data-room="Classic Room">
-            <img alt="Classic Room">
-            <p class="room-type">STANDARD</p>
-            <h3>Classic Room</h3>
-            <p class="room-info">
-                Up to 2 guests · King Size Bed · 25 m²
-            </p>
-            <p class="price">₱2,800 <span>/ night</span></p>
-        </div>
-
-        <div class="room-card" data-room="Deluxe Room">
-            <img alt="Deluxe Room">
-            <p class="room-type">PREMIUM</p>
-            <h3>Deluxe Room</h3>
-            <p class="room-info">
-                Up to 2 guests · King Size Bed · 36 m²
-            </p>
-            <p class="price">₱4,500 <span>/ night</span></p>
-        </div>
-
-        <div class="room-card" data-room="Family Suite">
-            <img alt="Family Suite">
-            <p class="room-type">FAMILY</p>
-            <h3>Family Suite</h3>
-            <p class="room-info">
-                Up to 4 guests · Two Double Beds · 50 m²
-            </p>
-            <p class="price">₱7,800 <span>/ night</span></p>
-        </div>
-    </div>
-</section>
-
-<section class="booking-section" id="booking">
-    <div class="booking-wrap">
-        <div class="booking-title">
-            <p class="eyebrow">RESERVATION</p>
-            <h2>Plan Your Stay</h2>
             <p>
-                Choose your dates, guest count, and room setup
-                to review your stay.
+                Settle into a comfortable corner, enjoy your coffee,
+                and take in the atmosphere. Reserve 90 minutes
+                to spend at your own pace.
             </p>
+
+            <a class="button" href="#reservation">
+                Reserve your time <span>↗</span>
+            </a>
         </div>
 
-        <div class="booking-layout">
-            <form class="booking-form" id="reservationForm">
-                <div class="form-block">
-                    <h3>Your Details</h3>
+        <img
+            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=85"
+            alt="Warm café interior with tables and natural light"
+        >
+    </section>
 
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="fullName">Full Name</label>
-                            <input
-                                type="text"
-                                id="fullName"
-                                name="fullName"
-                                autocomplete="name"
-                                placeholder="Your full name"
-                                required
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="email">Email Address</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                autocomplete="email"
-                                placeholder="you@example.com"
-                                required
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="phone">Phone Number</label>
-                            <input
-                                type="tel"
-                                id="phone"
-                                name="phone"
-                                autocomplete="tel"
-                                placeholder="Your phone number"
-                                required
-                            >
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-block">
-                    <h3>Your Stay</h3>
-
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="checkin">Check-in Date</label>
-                            <input type="date" id="checkin" name="checkin" required>
-                        </div>
-
-                        <div class="field">
-                            <label for="checkout">Check-out Date</label>
-                            <input type="date" id="checkout" name="checkout" required>
-                        </div>
-
-                        <div class="field">
-                            <label for="guests">Guests</label>
-                            <select id="guests" name="guests">
-                                <option value="1">1 guest</option>
-                                <option value="2" selected>2 guests</option>
-                                <option value="3">3 guests</option>
-                                <option value="4">4 guests</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="roomType">Room Type</label>
-                            <select id="roomType" name="roomType">
-                                <option>Classic Room</option>
-                                <option selected>Deluxe Room</option>
-                                <option>Family Suite</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="quantity">Number of Rooms</label>
-                            <input
-                                type="number"
-                                id="quantity"
-                                name="quantity"
-                                min="1"
-                                max="5"
-                                step="1"
-                                value="1"
-                                required
-                            >
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-block">
-                    <h3>Room Amenities</h3>
-
-                    <div class="amenities">
-                        <button type="button" class="amenity active"
-                                aria-pressed="true">King Bed</button>
-
-                        <button type="button" class="amenity"
-                                aria-pressed="false">Warm Lighting</button>
-
-                        <button type="button" class="amenity"
-                                aria-pressed="false">Work Desk</button>
-
-                        <button type="button" class="amenity"
-                                aria-pressed="false">Smart TV + Streaming</button>
-                    </div>
-
-                    <div class="field special-request">
-                        <label for="requests">Special Requests</label>
-                        <textarea
-                            id="requests"
-                            name="requests"
-                            placeholder="Share any preferences that would make your stay more comfortable"
-                        ></textarea>
-                    </div>
-
-                    <p class="form-note">
-                        Guest numbers are limited by room capacity.
-                        Rates and availability will be confirmed by the hotel.
-                    </p>
-
-                    <button type="submit" class="green-button submit-button">
-                        Review Booking Request →
-                    </button>
-
-                    <p id="confirmation" class="form-note"
-                       role="status" aria-live="polite"></p>
-                </div>
-            </form>
+    <section class="experience section" id="experience">
+        <div>
+            <p class="eyebrow">THE CAFÉ HOUR EXPERIENCE</p>
+            <h2>A table. A coffee.<br>Time well spent.</h2>
         </div>
-    </div>
-</section>
 
-<section class="contact-section">
-    <div class="contact-card" id="contact">
-        <h3>Reservations &amp; Inquiries</h3>
+        <div>
+            <p>
+                Café Hour is a reserved 90-minute visit at Li’s Brew &amp; Table.
+                Come for a quiet break, catch up with a friend,
+                or enjoy the space over a cup of coffee.
+            </p>
 
-        <dl class="contact-list">
-            <div>
-                <dt><span aria-hidden="true">⌖</span> Address</dt>
-                <dd>Grand Boulevard, Bonifacio Global City,<br>Taguig, Philippines</dd>
+            <p class="muted">
+                Your request covers seating only. Drinks and food
+                are ordered separately. Seating preferences are
+                subject to availability.
+            </p>
+
+            <div class="details-strip">
+                <span>90-minute visits</span>
+                <span>1–6 guests</span>
+                <span>Four daily time slots</span>
             </div>
+        </div>
+    </section>
 
-            <div>
-                <dt><span aria-hidden="true">☎</span> Phone</dt>
-                <dd><a href="tel:+639493527191">+63 949 352 7191</a></dd>
-            </div>
+    <section class="spaces section" id="spaces">
+        <p class="eyebrow">FIND YOUR CORNER</p>
+        <h2>How would you like to spend your hour?</h2>
 
-            <div>
-                <dt><span aria-hidden="true">✉</span> Email</dt>
-                <dd>
-                    <a href="mailto:reservations@lumieretowerhotel.com">
-                        reservations@lumieretowerhotel.com
-                    </a>
-                </dd>
-            </div>
-
-            <div>
-                <dt><span aria-hidden="true">↗</span> Website</dt>
-                <dd>
-                    <a href="https://www.lumieretowerhotel.com">
-                        www.lumieretowerhotel.com
-                    </a>
-                </dd>
-            </div>
-
-            <div>
-                <dt><span aria-hidden="true">◷</span> Office Hours</dt>
-                <dd>
-                    Monday–Friday: 8:00 AM–10:00 PM<br>
-                    Saturday–Sunday: 8:00 AM–11:00 PM
-                </dd>
-            </div>
-        </dl>
-    </div>
-</section>
-
-<footer>
-    <div class="logo">
-        <strong>LUMIÈRE</strong>
-        <small>TOWER HOTEL</small>
-    </div>
-
-    <p>© 2026 Lumière Tower Hotel. All rights reserved.</p>
-    <a href="#home" class="back-to-top">Back to Top ↑</a>
-</footer>
-
-<div class="confirmation-overlay" id="confirmationOverlay" hidden>
-    <div class="confirmation-modal"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="confirmationTitle"
-         aria-describedby="confirmationNotice">
-
-        <div class="confirmation-check" aria-hidden="true">✓</div>
-        <h2 id="confirmationTitle">Reservation Request Received!</h2>
-
-        <p class="confirmation-notice" id="confirmationNotice">
-            Thank you for choosing Lumière Tower Hotel.
-            Your reservation request has been submitted successfully.
+        <p class="muted">
+            Choose the setting that suits your visit.
+            Photos illustrate the proposed café concept.
         </p>
 
-        <div class="confirmation-details">
-            <h3>Booking Summary</h3>
+        <div class="space-grid">
+            <article class="space-card">
+                <span class="space-number">01</span>
+                <h3>Window Table</h3>
+                <p>
+                    Natural light and a view outside.
+                    A spot for a slow coffee or a quiet catch-up.
+                </p>
+                <p class="capacity">Up to 2 guests</p>
+            </article>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">Details</th>
-                        <th scope="col">Your booking</th>
-                    </tr>
-                </thead>
+            <article class="space-card">
+                <span class="space-number">02</span>
+                <h3>Lounge Corner</h3>
+                <p>
+                    A relaxed seating area for conversation
+                    and a little more time together.
+                </p>
+                <p class="capacity">Up to 4 guests</p>
+            </article>
 
-                <tbody>
-                    <tr><th scope="row">Guest Name</th><td id="summaryName"></td></tr>
-                    <tr><th scope="row">Room</th><td id="summaryRoom"></td></tr>
-                    <tr><th scope="row">Check-in</th><td id="summaryCheckin"></td></tr>
-                    <tr><th scope="row">Check-out</th><td id="summaryCheckout"></td></tr>
-                    <tr><th scope="row">Guests</th><td id="summaryGuests"></td></tr>
-                    <tr><th scope="row">Total</th><td id="summaryTotal"></td></tr>
-                </tbody>
-            </table>
+            <article class="space-card">
+                <span class="space-number">03</span>
+                <h3>Gathering Table</h3>
+                <p>
+                    A shared table for a small group, good conversation,
+                    and another round of coffee.
+                </p>
+                <p class="capacity">Up to 6 guests</p>
+            </article>
+        </div>
+    </section>
 
-            <span class="confirmation-status">Pending Confirmation</span>
+    <section class="reservation section" id="reservation">
+        <div class="reservation-intro">
+            <p class="eyebrow">PLAN YOUR VISIT</p>
+            <h2>Your Café Hour<br>starts here.</h2>
+            <p>Select a date, a time slot, and your preferred space.</p>
 
-            <p class="confirmation-note">
-                Our hotel staff will contact you to confirm your reservation and availability.
-            </p>
+            <div class="visit-note">
+                <h3>Before you reserve</h3>
+
+                <ul>
+                    <li>Each visit lasts 90 minutes.</li>
+                    <li>Reserve for up to 6 guests.</li>
+                    <li>Food and drinks are ordered separately.</li>
+                </ul>
+            </div>
         </div>
 
-        <button type="button" class="confirmation-home" id="backToHotelButton">
-            Back to Home
-        </button>
-    </div>
+        <form id="reservationForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="fullName">Full name</label>
+                    <input
+                        id="fullName"
+                        name="fullName"
+                        type="text"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="visitDate">Visit date</label>
+                    <input
+                        id="visitDate"
+                        name="visitDate"
+                        type="date"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="timeSlot">Café Hour slot</label>
+                    <select id="timeSlot" name="timeSlot" required>
+                        <option value="">Select a time</option>
+                        <option value="09:00">9:00 AM – 10:30 AM</option>
+                        <option value="11:00">11:00 AM – 12:30 PM</option>
+                        <option value="14:00">2:00 PM – 3:30 PM</option>
+                        <option value="16:00">4:00 PM – 5:30 PM</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="guests">Number of guests</label>
+                    <input
+                        id="guests"
+                        name="guests"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value="2"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="space">Seating preference</label>
+                    <select id="space" name="space" required>
+                        <option value="">Select a space</option>
+                        <option>Window Table</option>
+                        <option>Lounge Corner</option>
+                        <option>Gathering Table</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="requests">
+                    Special requests <span>(optional)</span>
+                </label>
+
+                <textarea
+                    id="requests"
+                    name="requests"
+                    rows="3"
+                    placeholder="Tell us about any seating or access needs."
+                ></textarea>
+            </div>
+
+            <p id="errorMessage" class="error" role="alert" hidden></p>
+
+            <button class="button submit-button" type="submit">
+                Review my Café Hour <span>↗</span>
+            </button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <span class="footer-name">Li’s Brew &amp; Table</span>
+    <p>© 2026</p>
+    <a href="#home">Back to top ↑</a>
+</footer>
+
+<div class="confirmation-overlay" id="confirmation" hidden>
+    <section
+        class="confirmation-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmationTitle"
+        aria-describedby="demoNotice"
+    >
+        <p class="eyebrow">YOUR CAFÉ HOUR</p>
+        <h2 id="confirmationTitle">Reservation summary</h2>
+        <p id="summaryGreeting"></p>
+
+        <dl class="summary-list">
+            <div>
+                <dt>Date</dt>
+                <dd id="summaryDate"></dd>
+            </div>
+
+            <div>
+                <dt>Time</dt>
+                <dd id="summaryTime"></dd>
+            </div>
+
+            <div>
+                <dt>Guests</dt>
+                <dd id="summaryGuests"></dd>
+            </div>
+
+            <div>
+                <dt>Seating preference</dt>
+                <dd id="summarySpace"></dd>
+            </div>
+
+            <div>
+                <dt>Email</dt>
+                <dd id="summaryEmail"></dd>
+            </div>
+
+            <div>
+                <dt>Special requests</dt>
+                <dd id="summaryRequests"></dd>
+            </div>
+        </dl>
+
+        <div class="modal-actions">
+            <button type="button" class="close-button" id="closeConfirmation">
+                Close
+            </button>
+
+            <button type="button" class="button" id="backHome">
+                Back to Home ↗
+            </button>
+        </div>
+    </section>
 </div>
 
 </body>
